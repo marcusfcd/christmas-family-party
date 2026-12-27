@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Party check</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;background:#0b1030;color:#fff;max-width:34rem;margin:0 auto;padding:2rem 1.2rem}h1{font-size:1.6rem}li{margin:.6rem 0}a{color:#ffd166}</style></head>
+<body><h1>Is this device ready for the party?</h1><ul id="o" aria-live="polite"></ul><p><a href="/">Go to the game</a></p>
+<script type="module">
+import { relay } from './js/relay.js';
+const say = t => { const li = document.createElement('li'); li.textContent = t; document.querySelector('#o').append(li); }, z = ms => new Promise(r => setTimeout(r, ms));
+const until = async f => { for (let i = 0; i < 100; i++) { if (f()) return; await z(100); } throw Error('timed out'); };
+let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch { }
+say(gl ? '3D graphics: working' : '3D graphics: not available in this browser. Try Chrome, Edge or Safari, or turn on hardware acceleration.');
+// a pretend host and a pretend guest, using the game's own connection code
+const fresh = () => { try { sessionStorage.removeItem('cfp-tok'); } catch { } return relay(); };
+let keep = null; try { keep = sessionStorage.getItem('cfp-tok'); } catch { }
+try {
+  const h = fresh(), g = fresh(); try { keep ? sessionStorage.setItem('cfp-tok', keep) : sessionStorage.removeItem('cfp-tok'); } catch { }
+  await until(() => h.connected() && g.connected()); say('Connected to the party server: working');
+  const name = 'cfp-' + [...crypto.getRandomValues(new Uint8Array(8))].map(b => 'abcdefghijklmnopqrstuvwxyz'[b % 26]).join('');
+  const H = await h.join(name, { host: true }), G = await g.join(name); say('Opening and joining a party: working');
+  let got = 0, seen = -1; const T = []; G.on('log', () => { got++; }); H.onPeers(({ peers }) => { for (const p of peers) if (!p.isMe && p.presence.n > seen) { seen = p.presence.n; T.push(performance.now() - at); } }); let at = 0;
+  for (let n = 0; n < 10; n++) { at = performance.now(); await G.presence({ n }); await H.emit('log', { n }); await until(() => seen >= n && got > n); await z(60); }
+  T.sort((a, b) => a - b); say('Live play both ways: working (button press to host about ' + Math.round(T[5]) + ' ms)'); await G.leave(); await H.leave(); say('Check finished');
+} catch (e) { say('Live play: not working (' + (e.code || e.message) + ')'); }
+</script></body></html>
