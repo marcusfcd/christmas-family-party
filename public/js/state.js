@@ -10,7 +10,8 @@ function merge(a, b) { for (const k in b) if (b[k] && typeof b[k] === 'object' &
 function load() { let d = DEF(); try { const r = localStorage.getItem(KEY); if (r) d = merge(d, JSON.parse(r)); } catch { } return d; }
 export const S = load();
 export let storageOK = true;
-export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; } catch { storageOK = false; } return storageOK; }
+export const kept = {}; // this device's own looks, while an online player borrows a character
+export function save() { try { localStorage.setItem(KEY, JSON.stringify({ ...S, looks: { ...S.looks, ...kept } })); storageOK = true; } catch { storageOK = false; } return storageOK; }
 export function resetStats() { S.stats = Object.fromEntries(IDS.map(i => [i, blankStat()])); S.hof = []; save(); }
 export const active = () => IDS.filter(i => S.setup.who[i] !== 'off');
 export const gone = new Set(); // online players whose connection dropped: the computer covers for them

@@ -15,7 +15,8 @@ const server = http.createServer((q, r) => {
 // ---------- live parties ----------
 const wss = new WebSocketServer({ server, path: '/live', maxPayload: MAX_MSG, perMessageDeflate: { threshold: 300, zlibDeflateOptions: { level: 3, memLevel: 7 } }, verifyClient: ({ req }) => { const o = req.headers.origin; try { return wss.clients.size < MAX_CONN && !!o && new URL(o).host === req.headers.host; } catch { return false; } } });
 const rooms = new Map(), NAME = /^cfp-[a-z]{4,8}$/; const put = (w, s) => { if (w.readyState === 1) w.send(s); };
-function quit(w, name, gone) { const r = rooms.get(name); if (!r || r.m.get(w.peer) !== w) return; r.m.delete(w.peer); r.d.delete(w.peer); w.rooms.delete(name); const s = JSON.stringify({ k: 'l', r: name, p: w.peer }); for (const o of r.m.values()) put(o, s); if (w.peer === r.host) { if (gone) r.until = Date.now() + 60000; else close(name); } else if (!r.m.size) rooms.delete(name); }
+const HOLD = 300000; // how long a party waits for a host whose connection dropped
+function quit(w, name, gone) { const r = rooms.get(name); if (!r || r.m.get(w.peer) !== w) return; r.m.delete(w.peer); r.d.delete(w.peer); w.rooms.delete(name); const s = JSON.stringify({ k: 'l', r: name, p: w.peer, x: gone ? 0 : 1 }); for (const o of r.m.values()) put(o, s); if (w.peer === r.host) { if (gone) r.until = Date.now() + HOLD; else close(name); } else if (!r.m.size) rooms.delete(name); }
 function close(name) { const r = rooms.get(name); if (!r) return; rooms.delete(name); for (const o of r.m.values()) { o.rooms.delete(name); } }
 wss.on('connection', w => {
   Object.assign(w, { rooms: new Set(), peer: null, tok: 160, at: Date.now(), alive: true, bad: 0 }); w.on('error', () => { }); w.on('pong', () => { w.alive = true; }); w.on('close', () => { for (const n of [...w.rooms]) quit(w, n, true); });
