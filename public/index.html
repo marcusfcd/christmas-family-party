@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Family Party: The Holiday Championship</title>
+<meta name="description" content="A 3D Christmas party game for up to eight players, live on every device.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="pops"></div>
+<div id="hud"></div>
+<div id="screen"></div>
+<div id="prompt"></div>
+<div id="big"></div>
+<div id="stick"><i></i></div>
+<button id="ta" class="tb" data-nonav aria-label="A button">A</button>
+<button id="tb" class="tb" data-nonav aria-label="B button">B</button>
+<button id="pausebtn" data-nonav aria-label="Pause"><i></i><i></i></button>
+<div id="modal"></div>
+<div id="netwait"></div>
+<div id="netchip"></div>
+<div id="fade"></div>
+<div id="load"><div><p>Christmas Family Party</p><h1>The Holiday Championship</h1><div class="lbar"><i id="lb"></i></div><small id="lt">Opening the village</small></div></div>
+<script>window.CFP_SITE=1</script>
+<script>(function(){function show(m){var t=document.getElementById('lt'),l=document.getElementById('load');if(t&&l.style.display!=='none')t.textContent='The game could not start: '+m}
+addEventListener('error',function(e){if(e.target&&e.target.tagName==='LINK')return;show((e.message||'a file did not load')+(e.filename?' ('+e.filename.split('/').pop()+' line '+e.lineno+')':''))},true);
+addEventListener('unhandledrejection',function(e){var r=e.reason||{};show((r.message||r)+' '+String(r.stack||'').split('\n').slice(0,3).join(' '))});
+var C=window.CanvasRenderingContext2D;if(C&&!C.prototype.roundRect)C.prototype.roundRect=function(x,y,w,h,r){r=Math.min(+r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}})()</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
