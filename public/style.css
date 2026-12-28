@@ -50,6 +50,7 @@ button:focus{outline:none}
 .edit{position:absolute;top:.4em;right:.4em;font:800 .74em/1 var(--b);background:#0c1138d9;border-radius:.7em;padding:.5em .7em;min-height:34px}
 
 /* grid of games */
+.gh{grid-column:1/-1;font:400 1.15em/1.2 var(--d);color:var(--gold);margin-top:.2em}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5em),1fr));gap:.6em;padding:.3em}
 .game{position:relative;text-align:left;border-radius:.8em;padding:.6em .7em;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 45%,#0c1138));box-shadow:0 .22em 0 #0008,inset 0 .08em 0 #fff5;font:400 1em/1.1 var(--d);min-height:4.6em;display:flex;flex-direction:column;justify-content:space-between}
 .game small{font:800 .68em/1.2 var(--b);opacity:.95}.game.un{filter:grayscale(.9) brightness(.55)}

@@ -7,7 +7,7 @@ import { S } from './state.js';
 import { makeElf } from './characters.js';
 const LC = PR.LIGHTS, DIRS = ['u', 'r', 'd', 'l'], DN = { u: 'up', r: 'right', d: 'down', l: 'left' };
 const mk = (n, f) => { const b = new Builder(); f(b); const m = b.inst(n); for (let i = 0; i < n; i++) m.hide(i); return m; };
-class Row extends Mini {
+export class Row extends Mini {
   gapX() { return 3.1; } row(z = 0) { const n = this.P.length, g = this.gapX(); this.P.forEach((p, i) => { p.x = p.sx = (i - (n - 1) / 2) * g; p.z = z; p.yaw = 0; }); this.w = Math.max(11, n * g + .8); }
   camSpec() { return { w: this.w, d: 6, tilt: .2, y: 2.9, z: 0, pad: .96 }; }
   back(rz = 8) { this.scene.add(PR.ground(18, { rz }), PR.surround(19, rz, { houses: 6 })); const f = PR.floor(this.w + 3, 7.6, { a: '#7a9ae0', b: '#4a66b8', y: .03 }); f.position.z = .6; this.scene.add(f); }
